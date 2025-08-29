@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego Memorice</title>
+    <link rel="Shortcut Icon" type="image/x-icon" href="images/logo.ico" />
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Modal estilo overlay */
+        .modal {
+            display: none;
+            /* Oculto por defecto */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.7);
+            /* Fondo semitransparente para oscurecer */
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        /* Contenido del modal visualmente similar al header */
+        .modal-content {
+            background-color: #1e90ff;
+            /* Igual que el header */
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            /* Igual que el header */
+            max-width: 300px;
+            width: 80%;
+        }
+
+        /* Botón dentro del modal */
+        .modal-content button {
+            margin-top: 1rem;
+            background-color: white;
+            color: #4facfe;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .modal-content button:hover {
+            background-color: #e0e0e0;
+        }
+
+        #tablaResultados {
+            margin-top: 30px;
+            font-family: Arial, sans-serif;
+        }
+
+        #tablaResultados table {
+            width: 100%;
+        }
+
+        #tablaResultados th,
+        #tablaResultados td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        #tablaResultados th {
+            background-color: #f9f9f9;
+            font-weight: bold;
+        }
+
+        .tabla-container {
+            max-height: 300px;
+            /* O la altura que necesites */
+            overflow-y: auto;
+            /* Habilita scroll vertical si el contenido excede */
+            border: 1px solid #ccc;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #fff;
+        }
+
+        .tabla-container table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tabla-container th,
+        .tabla-container td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tabla-container tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+
+<body style="max-width: 400px; margin: 50px auto;">
+
+    <header>
+        <div class="header-content">
+            <h1>🎮 Juego de Memoria</h1>
+        </div>
+        <div class="info">
+            <p>Puntaje: <span id="score">0</span></p>
+            <p>Tiempo: <span id="timer">00:00</span></p>
+        </div>
+    </header>
+    <main>
+        <div class="game-board" id="gameBoard"></div>
+    </main>
+    <!-- Inputs ocultos -->
+    <input type="hidden" id="puntaje" name="puntaje">
+    <input type="hidden" id="tiempo" name="tiempo">
+    <input type="hidden" id="nombre" name="nombre">
+
+
+    <footer class="header-content">
+        <button id="resetButton">🔄 Reiniciar Juego</button>
+    </footer>
+    <!-- Tabla de resultados -->
+    <div id="tablaResultados" class="tabla-container"></div>
+
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <p id="modalMessage"></p>
+            <label for="inputNombre">Ingresa tu nombre:</label><br>
+            <input type="text" id="inputNombre" placeholder="Tu nombre"><br><br>
+            <button id="closeModal">Cerrar</button>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
